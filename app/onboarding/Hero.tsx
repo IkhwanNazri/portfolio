@@ -1,7 +1,7 @@
-import type { Character } from "./characters";
+import type { Character, VideoHero } from "./characters";
 
 type HeroProps = {
-  character: Character & { hero: NonNullable<Character["hero"]> };
+  character: Character & { hero: VideoHero };
   onBack: () => void;
 };
 

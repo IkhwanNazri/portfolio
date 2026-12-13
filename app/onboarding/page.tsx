@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CHARACTERS } from "./characters";
 import { CharacterViewer } from "./CharacterViewer";
 import { Hero } from "./Hero";
+import { StudioHero } from "./StudioHero";
 
 export default function OnboardingPage() {
   const [chosenId, setChosenId] = useState(CHARACTERS[0].id);
@@ -11,8 +12,11 @@ export default function OnboardingPage() {
   const chosen = CHARACTERS.find((character) => character.id === chosenId) ?? CHARACTERS[0];
   const hero = chosen.hero;
 
-  if (entered && hero) {
+  if (entered && hero?.kind === "video") {
     return <Hero character={{ ...chosen, hero }} onBack={() => setEntered(false)} />;
+  }
+  if (entered && hero?.kind === "studio") {
+    return <StudioHero hero={hero} onBack={() => setEntered(false)} />;
   }
 
   return (
