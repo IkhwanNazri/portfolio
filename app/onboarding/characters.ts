@@ -1,7 +1,10 @@
 export type Character = {
   id: string;
   name: string;
+  // The role this character stands for; shown on the select card.
   label: string;
+  // Accent for the select card and stage glow.
+  accent: string;
   src: string;
   poster?: string;
   // Small card picture. Leave empty to show the placeholder.
@@ -35,7 +38,8 @@ export const CHARACTERS: Character[] = [
   {
     id: "guardian",
     name: "Guardian",
-    label: "of the Golden Mask",
+    label: "Designer",
+    accent: "#ffc629",
     src: "/models/ikhwan-guardian.glb",
     poster: "/models/ikhwan-guardian-poster.webp",
     thumb: "",
@@ -60,7 +64,8 @@ export const CHARACTERS: Character[] = [
   {
     id: "executive",
     name: "Executive",
-    label: "Portrait",
+    label: "Web Developer",
+    accent: "#3b59ff",
     src: "/models/executive-portrait.glb",
     thumb: "",
     hero: {

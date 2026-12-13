@@ -5,44 +5,42 @@ type HeroProps = {
   onBack: () => void;
 };
 
-// The video is green-screen footage keyed onto pure white offline (ffmpeg), so it needs
-// no alpha channel and plays everywhere, iOS Safari included. multiply blend hides the
-// faint off-white that H.264 compression leaves around the edges.
+// The video is green-screen footage keyed onto pure white offline (ffmpeg), so it needs no
+// alpha channel and plays everywhere, iOS Safari included. mix-blend multiply lets the
+// giant title show through the white, so the figure stands in front of the words.
 export const Hero = ({ character, onBack }: HeroProps) => {
-  const [first, ...rest] = character.hero.title.split(" ");
+  const words = character.hero.title.split(" ");
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-hidden bg-white text-text-dark">
-      <header className="z-10 flex items-center justify-between px-5 py-4 sm:px-10 sm:py-6">
-        <span className="text-xs font-bold uppercase tracking-[0.2em]">Ikhwan Nazri</span>
-        <button
-          onClick={onBack}
-          className="border-2 border-text-dark px-4 py-2 text-xs font-bold uppercase tracking-widest transition-transform hover:bg-text-dark hover:text-white active:scale-95"
-        >
-          Tukar karakter
+    <main className="relative h-dvh overflow-hidden bg-white text-text-dark">
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between p-4 sm:p-6">
+        <span className="glass squircle px-4 py-2 text-sm font-bold">Ikhwan Nazri</span>
+        <button onClick={onBack} className="glass squircle press px-4 py-2 text-sm font-semibold">
+          Tukar watak
         </button>
       </header>
 
-      <section className="flex min-h-0 flex-1 flex-col justify-end md:flex-row md:items-end">
-        <div className="z-10 min-w-0 px-5 pb-6 sm:px-10 md:flex-1 md:self-center md:pb-0">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">{character.name} dipilih</p>
-          <h1 className="mt-3 font-[family-name:var(--font-archivo-black)] text-[10.5vw] md:text-[5.2vw] uppercase leading-[0.85]">
-            {first}
-            <br />
-            <span className="text-accent-blue">{rest.join(" ")}</span>
-          </h1>
-        </div>
-        <video
-          src={character.hero.video}
-          poster={character.hero.poster}
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          aria-label={`Video ${character.hero.title}`}
-          className="aspect-video w-full object-contain mix-blend-multiply md:w-[56vw] md:max-w-[calc((100dvh-6rem)*16/9)]"
-        />
-      </section>
+      <h1
+        aria-label={character.hero.title}
+        className="absolute inset-x-0 top-[37dvh] z-0 text-center font-[family-name:var(--font-archivo-black)] uppercase leading-[0.8] tracking-[-0.04em] text-[#c9d2ff] sm:top-[10dvh]"
+      >
+        {words.map((word) => (
+          <span key={word} className="block text-[12vw] sm:text-[11.5vw]">
+            {word}
+          </span>
+        ))}
+      </h1>
+
+      <video
+        src={character.hero.video}
+        poster={character.hero.poster}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden
+        className="absolute bottom-0 left-1/2 z-10 aspect-video w-[170vw] max-w-none -translate-x-1/2 object-contain mix-blend-multiply sm:w-[min(100vw,calc(100dvh*16/9*0.92))]"
+      />
     </main>
   );
 };

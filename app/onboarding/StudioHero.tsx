@@ -57,6 +57,38 @@ const PAPER =
 const STICKER_EDGE =
   "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 8px 0 rgba(26,26,26,0.85))";
 
+// Texture for the yellow stage: a halftone corner and the marks a designer actually leaves
+// on a page (crop marks, a pen-tool curve with handles, a registration target, swatches).
+const DesignDoodles = () => (
+  <div aria-hidden className="pointer-events-none absolute inset-0 z-0 text-text-dark">
+    <div className="absolute -right-24 -top-24 h-[60vmin] w-[60vmin] rounded-full opacity-[0.16] [background-image:radial-gradient(currentColor_1.6px,transparent_1.8px)] [background-size:11px_11px] [mask-image:radial-gradient(circle,black_30%,transparent_70%)]" />
+    <div className="absolute -bottom-20 -left-20 h-[45vmin] w-[45vmin] rounded-full opacity-[0.12] [background-image:radial-gradient(currentColor_2px,transparent_2.2px)] [background-size:14px_14px] [mask-image:radial-gradient(circle,black_25%,transparent_70%)]" />
+    <svg className="absolute left-[4%] top-[4%] h-10 w-10 opacity-40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M12 0v8M0 12h8M12 12h28M12 12v28" />
+    </svg>
+    <svg className="absolute bottom-[4%] right-[4%] h-10 w-10 rotate-180 opacity-40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M12 0v8M0 12h8M12 12h28M12 12v28" />
+    </svg>
+    <svg className="absolute right-[6%] top-[66%] hidden h-28 w-52 opacity-55 sm:block" viewBox="0 0 210 110" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M8 92C50 10 130 10 200 70" />
+      <path d="M8 92 40 30M200 70 160 18" strokeDasharray="3 4" />
+      <rect x="4" y="88" width="8" height="8" fill="#ffd23f" />
+      <rect x="196" y="66" width="8" height="8" fill="#ffd23f" />
+      <circle cx="40" cy="30" r="3.5" fill="currentColor" />
+      <circle cx="160" cy="18" r="3.5" fill="currentColor" />
+    </svg>
+    <svg className="absolute left-[30%] top-[24%] h-9 w-9 opacity-35" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <circle cx="18" cy="18" r="9" />
+      <path d="M18 0v36M0 18h36" />
+    </svg>
+    <div className="absolute bottom-[30%] left-[3%] hidden -rotate-6 gap-1 sm:flex">
+      {["#ff5c39", "#3b59ff", "#00b8a9", "#16181d"].map((swatch) => (
+        <span key={swatch} className="h-6 w-6 border border-text-dark/50" style={{ background: swatch }} />
+      ))}
+    </div>
+  </div>
+);
+
 export const StudioHero = ({ hero, onBack }: StudioHeroProps) => {
   const scrollerRef = useRef<HTMLElement>(null);
   useParallax(scrollerRef);
@@ -70,14 +102,15 @@ export const StudioHero = ({ hero, onBack }: StudioHeroProps) => {
     >
       <button
         onClick={onBack}
-        className="fixed right-4 top-4 z-50 -rotate-2 border-2 border-text-dark bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest shadow-[3px_3px_0_var(--text-dark)] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none sm:right-8 sm:top-6"
+        className="glass squircle press fixed right-4 top-4 z-50 px-4 py-2 text-sm font-semibold sm:right-8 sm:top-6"
       >
-        Tukar karakter
+        Tukar watak
       </button>
 
       {/* 190dvh of scroll with a sticky stage: the polaroids come in during that scroll. */}
       <section className="relative h-[190dvh]">
         <div className="sticky top-0 h-dvh overflow-hidden">
+        <DesignDoodles />
           <div className="absolute inset-x-0 top-[10dvh] z-0 sm:top-[7dvh]">
             <h1
               data-speed="0.1"
