@@ -1,11 +1,14 @@
-"""Darken/warm the skin in a base-color texture. Usage: skintone.py in.jpg out.png [r g b]
-r g b = per-channel multipliers (default measured: char 1 face / char 2 face renders)."""
+"""Darken/warm the skin in a base-color texture. Usage: skintone.py in.jpg out.png [strength]
+strength: 0 = untouched, 1 = full match to character 1's face colour. 0.5 is what ikhwan liked
+(1.0 read as too dark)."""
 import sys
 import numpy as np
 from PIL import Image, ImageFilter
 
 src, dst = sys.argv[1], sys.argv[2]
-gain = np.array([float(x) for x in sys.argv[3:6]] or [0.67, 0.54, 0.47])
+STRENGTH = float(sys.argv[3]) if len(sys.argv) > 3 else 0.5
+FULL_MATCH = np.array([0.67, 0.54, 0.47])  # char 1 face / char 2 face, per RGB channel
+gain = 1 + STRENGTH * (FULL_MATCH - 1)
 
 im = Image.open(src).convert('RGB')
 rgb = np.asarray(im).astype(np.float32)
