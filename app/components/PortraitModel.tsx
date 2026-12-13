@@ -36,7 +36,7 @@ declare module "react" {
 type ModelViewerGlobalConfig = { dracoDecoderLocation?: string };
 
 // The Draco decoder is self-hosted in /public/draco so the model never depends on Google's CDN.
-const loadModelViewer = () => {
+export const loadModelViewer = () => {
   const globalScope = self as typeof self & { ModelViewerElement?: ModelViewerGlobalConfig };
   globalScope.ModelViewerElement = { ...globalScope.ModelViewerElement, dracoDecoderLocation: "/draco/" };
   return import("@google/model-viewer");
