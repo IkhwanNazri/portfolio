@@ -124,6 +124,7 @@ body {
 /* Re-scan trigger */
 
 /* Onboarding studio hero: name drops, cutout rises, logos pop in then bob. Polaroids are scroll-driven (useParallax). */
+.studio-polaroid { translate: 0 140%; opacity: 0; }
 @keyframes studio-rise { from { translate: 0 18%; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 @keyframes studio-drop { from { translate: 0 -30%; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 @keyframes studio-in { from { scale: 0; } to { scale: 1; } }
@@ -137,5 +138,5 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .studio-hero * { animation: none !important; }
-  .studio-hero [data-settle] { opacity: 1 !important; }
+  .studio-hero [data-reveal] { opacity: 1 !important; translate: 0 0 !important; }
 }

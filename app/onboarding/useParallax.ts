@@ -1,38 +1,36 @@
 import { useEffect, type RefObject } from "react";
 
-// Moves every [data-speed] element inside the container as the container scrolls.
-// speed 0 = scrolls normally, 0.3 = lags behind, -0.2 = runs ahead.
-// Plain [data-speed] layers are first-screen layers and start where the layout put them.
-// [data-settle] elements also straighten and fade in while they enter the viewport.
+// Scroll effects for the studio hero (the container is the scroller).
+// [data-speed]: drifts by scrollTop * speed (0.3 lags behind, -0.2 runs ahead).
+// [data-reveal="n"]: hidden at the top; pops up, tilts and settles as scroll progress
+// passes its turn (n = order). Progress is 0 at the top, 1 at the end of the scroll track.
 export const useParallax = (containerRef: RefObject<HTMLElement | null>) => {
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const layers = Array.from(container.querySelectorAll<HTMLElement>("[data-speed]"));
+    const drifters = Array.from(container.querySelectorAll<HTMLElement>("[data-speed]"));
+    const reveals = Array.from(container.querySelectorAll<HTMLElement>("[data-reveal]"));
     let frame = 0;
 
     const update = () => {
       frame = 0;
-      const viewport = container.clientHeight;
-      for (const layer of layers) {
-        const speed = Number(layer.dataset.speed);
-        const rect = layer.parentElement?.getBoundingClientRect();
-        if (!rect) continue;
-        const fromCentre = rect.top + rect.height / 2 - viewport / 2;
-        const shift = fromCentre * speed;
-        const settle = layer.dataset.settle;
-        if (settle === undefined) {
-          // First-screen layers: start in place, drift by how far the page has scrolled.
-          layer.style.transform = `translate3d(0, ${container.scrollTop * speed}px, 0)`;
-          continue;
-        }
-        // 0 while below the fold, 1 once the slot is in the lower two-thirds of the screen.
-        const progress = Math.min(1, Math.max(0, (viewport - rect.top) / (viewport * 0.6)));
-        const tilt = Number(settle);
-        layer.style.transform = `translate3d(0, ${shift + (1 - progress) * 120}px, 0) rotate(${tilt * (2 - progress)}deg)`;
-        layer.style.opacity = String(progress);
+      const scrolled = container.scrollTop;
+      const track = Math.max(1, container.scrollHeight - container.clientHeight);
+      const progress = scrolled / track;
+
+      for (const layer of drifters) {
+        layer.style.translate = `0 ${scrolled * Number(layer.dataset.speed) * 0.3}px`;
+      }
+      for (const card of reveals) {
+        const order = Number(card.dataset.reveal);
+        // Each card gets its own window of the scroll, slightly staggered.
+        const local = Math.min(1, Math.max(0, (progress - 0.05 - order * 0.1) / 0.35));
+        const eased = 1 - Math.pow(1 - local, 3);
+        card.style.translate = `0 ${(1 - eased) * 140}%`;
+        card.style.rotate = `${Number(card.dataset.tilt) * (2 - eased)}deg`;
+        card.style.opacity = String(Math.min(1, local * 3));
       }
     };
 

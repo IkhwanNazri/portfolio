@@ -11,19 +11,43 @@ type StudioHeroProps = {
 
 // Hand-placed, deliberately uneven spots. Percentages of the first screen.
 const LOGO_SPOTS = [
-  { left: "7%", top: "34%", rotate: -12, size: "clamp(3.5rem,9vw,6.5rem)", speed: -0.25 },
-  { left: "78%", top: "26%", rotate: 9, size: "clamp(3.25rem,8vw,6rem)", speed: -0.4 },
-  { left: "13%", top: "62%", rotate: 6, size: "clamp(3rem,7vw,5.25rem)", speed: -0.15 },
-  { left: "78%", top: "41%", rotate: -7, size: "clamp(3.25rem,7.5vw,5.5rem)", speed: -0.3 },
+  {
+    left: "7%",
+    top: "34%",
+    rotate: -12,
+    size: "clamp(3.5rem,9vw,6.5rem)",
+    speed: -0.25,
+  },
+  {
+    left: "78%",
+    top: "26%",
+    rotate: 9,
+    size: "clamp(3.25rem,8vw,6rem)",
+    speed: -0.4,
+  },
+  {
+    left: "13%",
+    top: "62%",
+    rotate: 6,
+    size: "clamp(3rem,7vw,5.25rem)",
+    speed: -0.15,
+  },
+  {
+    left: "78%",
+    top: "41%",
+    rotate: -7,
+    size: "clamp(3.25rem,7.5vw,5.5rem)",
+    speed: -0.3,
+  },
 ];
 
-// Scattered board: each polaroid gets its own tilt, nudge and parallax speed.
-const POLAROID_LAYOUT = [
-  { tilt: -6, nudge: "0rem", speed: 0.12, tape: "-rotate-6" },
-  { tilt: 4, nudge: "3rem", speed: 0.22, tape: "rotate-3" },
-  { tilt: -3, nudge: "-1rem", speed: 0.08, tape: "rotate-12" },
-  { tilt: 7, nudge: "2rem", speed: 0.18, tape: "-rotate-3" },
-];
+// Around the figure, like the first version: two left, two right, overlapping the bottom edge.
+const POLAROID_SPOTS = [
+  { side: "left", offset: "-2%", tilt: -9, lift: "0rem" },
+  { side: "left", offset: "14%", tilt: 5, lift: "-1.5rem" },
+  { side: "right", offset: "14%", tilt: -4, lift: "-1.5rem" },
+  { side: "right", offset: "-2%", tilt: 8, lift: "0rem" },
+] as const;
 
 // Fine grain so the flat yellow reads as paper, not a screen fill.
 const PAPER =
@@ -51,74 +75,94 @@ export const StudioHero = ({ hero, onBack }: StudioHeroProps) => {
         Tukar karakter
       </button>
 
-      <section className="relative h-dvh overflow-hidden">
-        <div className="absolute inset-x-0 top-[10dvh] z-0 sm:top-[7dvh]">
-          <h1
-            data-speed="0.35"
-            className="studio-name -rotate-2 px-4 font-[family-name:var(--font-archivo-black)] text-[16vw] leading-[0.82] tracking-tight text-white [text-shadow:5px_5px_0_var(--text-dark)] sm:px-10 sm:text-[12.5vw]"
-          >
-            {first}
-            <span className="block pl-[18vw] sm:inline sm:pl-0">
-              {" "}
-              {rest.join(" ")}
-              <span className="text-accent-blue">.</span>
-            </span>
-          </h1>
-        </div>
-
-        {hero.tools.map((tool, index) => {
-          const spot = LOGO_SPOTS[index % LOGO_SPOTS.length];
-          return (
-            <div key={tool.name} className="absolute z-20" style={{ left: spot.left, top: spot.top }}>
-              <div data-speed={spot.speed}>
-                <img
-                  src={tool.logo}
-                  alt={tool.name}
-                  title={tool.name}
-                  className="studio-logo block"
-                  style={{ width: spot.size, filter: STICKER_EDGE, "--r": `${spot.rotate}deg`, "--d": `${0.7 + index * 0.12}s`, "--f": `${3 + index * 0.6}s` } as CSSProperties}
-                />
-              </div>
-            </div>
-          );
-        })}
-
-        <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center">
-          <div data-speed="0.12">
-            <img
-              src={hero.cutout}
-              alt="Ikhwan Nazri"
-              className="studio-cutout block h-[60dvh] w-auto max-w-none sm:h-[76dvh]"
-              style={{ filter: STICKER_EDGE }}
-            />
+      {/* 190dvh of scroll with a sticky stage: the polaroids come in during that scroll. */}
+      <section className="relative h-[190dvh]">
+        <div className="sticky top-0 h-dvh overflow-hidden">
+          <div className="absolute inset-x-0 top-[10dvh] z-0 sm:top-[7dvh]">
+            <h1
+              data-speed="0.1"
+              className="studio-name -rotate-2 px-4 font-[family-name:var(--font-archivo-black)] text-[16vw] leading-[0.82] tracking-tight text-white [text-shadow:5px_5px_0_var(--text-dark)] sm:px-10 sm:text-[12.5vw]"
+            >
+              {first}
+              <span className="block pl-[18vw] sm:inline sm:pl-0">
+                {" "}
+                {rest.join(" ")}
+                <span className="text-accent-blue">.</span>
+              </span>
+            </h1>
           </div>
-        </div>
 
-        <p className="studio-hint absolute bottom-4 left-1/2 z-30 -translate-x-1/2 rotate-1 bg-text-dark px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
-          Scroll, ada lagi ↓
-        </p>
-      </section>
-
-      <section className="relative overflow-hidden border-t-4 border-dashed border-text-dark/70 bg-[#ff8a5b] px-5 pb-28 pt-16 sm:px-12" style={{ backgroundImage: PAPER }}>
-        <h2 className="mb-12 -rotate-1 font-[family-name:var(--font-archivo-black)] text-4xl uppercase leading-none text-text-dark sm:text-6xl">
-          Projek <span className="text-white [text-shadow:3px_3px_0_var(--text-dark)]">terpilih</span>
-        </h2>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-14 sm:grid-cols-4 sm:gap-x-8">
-          {hero.polaroids.map((polaroid, index) => {
-            const layout = POLAROID_LAYOUT[index % POLAROID_LAYOUT.length];
+          {hero.tools.map((tool, index) => {
+            const spot = LOGO_SPOTS[index % LOGO_SPOTS.length];
             return (
-              <div key={`${polaroid.caption}-${index}`} style={{ marginTop: layout.nudge }}>
-                <figure data-speed={layout.speed} data-settle={layout.tilt} className="relative opacity-0">
-                  <span className={`absolute -top-3 left-1/2 z-10 h-6 w-16 -translate-x-1/2 bg-white/60 ${layout.tape}`} aria-hidden />
-                  <figcaption className="mb-2 w-fit bg-text-dark px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white sm:text-xs">
+              <div
+                key={tool.name}
+                className="absolute z-20"
+                style={{ left: spot.left, top: spot.top }}
+              >
+                <div data-speed={spot.speed}>
+                  <img
+                    src={tool.logo}
+                    alt={tool.name}
+                    title={tool.name}
+                    className="studio-logo block"
+                    style={
+                      {
+                        width: spot.size,
+                        filter: STICKER_EDGE,
+                        "--r": `${spot.rotate}deg`,
+                        "--d": `${0.7 + index * 0.12}s`,
+                        "--f": `${3 + index * 0.6}s`,
+                      } as CSSProperties
+                    }
+                  />
+                </div>
+              </div>
+            );
+          })}
+
+          <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center">
+            <div data-speed="0.12">
+              <img
+                src={hero.cutout}
+                alt="Ikhwan Nazri"
+                className="studio-cutout block h-[60dvh] w-auto max-w-none sm:h-[76dvh]"
+                style={{ filter: STICKER_EDGE }}
+              />
+            </div>
+          </div>
+
+          {hero.polaroids.slice(0, 4).map((polaroid, index) => {
+            const spot = POLAROID_SPOTS[index];
+            return (
+              <div
+                key={`${polaroid.caption}-${index}`}
+                className="absolute bottom-[-1.5rem] z-30 w-[21vw] max-w-44 sm:w-[13vw]"
+                style={{ [spot.side]: spot.offset, marginBottom: spot.lift }}
+              >
+                <figure
+                  data-reveal={index}
+                  data-tilt={spot.tilt}
+                  className="studio-polaroid"
+                  style={{ rotate: `${spot.tilt}deg` }}
+                >
+                  <figcaption className="mx-auto mb-1 w-fit -rotate-2 bg-text-dark px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white sm:text-xs">
                     {polaroid.caption}
                   </figcaption>
-                  <div className="bg-white p-2 pb-9 shadow-[5px_6px_0_rgba(26,26,26,0.85)] sm:p-3 sm:pb-12">
+                  <div className="relative bg-white p-1.5 pb-6 shadow-[4px_5px_0_rgba(26,26,26,0.85)] sm:p-2 sm:pb-8">
+                    <span
+                      className="absolute -top-2.5 left-1/2 h-5 w-12 -translate-x-1/2 rotate-3 bg-white/70"
+                      aria-hidden
+                    />
                     {polaroid.image ? (
-                      <img src={polaroid.image} alt={polaroid.caption} className="aspect-square w-full object-cover" />
+                      <img
+                        src={polaroid.image}
+                        alt={polaroid.caption}
+                        className="aspect-square w-full object-cover"
+                      />
                     ) : (
                       <div className="flex aspect-square w-full items-center justify-center bg-[#f1ece2] text-[10px] font-bold uppercase tracking-widest text-text-dark/35">
-                        Foto nanti
+                        Foto
                       </div>
                     )}
                   </div>
@@ -126,6 +170,10 @@ export const StudioHero = ({ hero, onBack }: StudioHeroProps) => {
               </div>
             );
           })}
+
+          <p className="studio-hint absolute bottom-4 left-1/2 z-40 rotate-1 bg-text-dark px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
+            Scroll ↓
+          </p>
         </div>
       </section>
     </main>
