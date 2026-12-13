@@ -3,10 +3,17 @@
 import { useState } from "react";
 import { CHARACTERS } from "./characters";
 import { CharacterViewer } from "./CharacterViewer";
+import { Hero } from "./Hero";
 
 export default function OnboardingPage() {
   const [chosenId, setChosenId] = useState(CHARACTERS[0].id);
+  const [entered, setEntered] = useState(false);
   const chosen = CHARACTERS.find((character) => character.id === chosenId) ?? CHARACTERS[0];
+  const hero = chosen.hero;
+
+  if (entered && hero) {
+    return <Hero character={{ ...chosen, hero }} onBack={() => setEntered(false)} />;
+  }
 
   return (
     <main className="flex h-dvh flex-col bg-bg-cream text-text-dark md:flex-row">
@@ -21,9 +28,18 @@ export default function OnboardingPage() {
         <div className="relative z-10 h-full">
           <CharacterViewer key={chosen.id} character={chosen} interactive />
         </div>
-        <p className="pointer-events-none absolute bottom-4 right-5 text-xs font-bold uppercase tracking-widest text-accent-blue">
-          Seret untuk pusing
-        </p>
+        <div className="absolute bottom-4 left-5 right-5 z-20 flex items-end justify-between gap-3">
+          <button
+            onClick={() => setEntered(true)}
+            disabled={!hero}
+            className="bg-accent-blue px-6 py-3 text-sm font-bold uppercase tracking-widest text-white shadow-[4px_4px_0_var(--text-dark)] transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none disabled:bg-text-dark/30 disabled:shadow-none"
+          >
+            {hero ? "Masuk" : "Akan datang"}
+          </button>
+          <p className="pointer-events-none text-right text-xs font-bold uppercase tracking-widest text-accent-blue">
+            Seret untuk pusing
+          </p>
+        </div>
       </section>
 
       <nav
