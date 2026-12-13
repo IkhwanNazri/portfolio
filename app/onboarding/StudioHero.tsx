@@ -3,6 +3,8 @@
 import { useRef, type CSSProperties } from "react";
 import type { StudioHero as StudioHeroConfig } from "./characters";
 import { useParallax } from "./useParallax";
+import { ColorLoops } from "./ColorLoops";
+import { StairsPreloader } from "./StairsPreloader";
 
 type StudioHeroProps = {
   hero: StudioHeroConfig;
@@ -98,8 +100,8 @@ export const StudioHero = ({ hero, onBack }: StudioHeroProps) => {
     <main
       ref={scrollerRef}
       className="studio-hero h-dvh overflow-y-auto overflow-x-hidden bg-[#ffd23f] text-text-dark"
-      style={{ backgroundImage: PAPER }}
     >
+      <StairsPreloader />
       <button
         onClick={onBack}
         className="glass squircle press fixed right-4 top-4 z-50 px-4 py-2 text-sm font-semibold sm:right-8 sm:top-6"
@@ -110,7 +112,9 @@ export const StudioHero = ({ hero, onBack }: StudioHeroProps) => {
       {/* 190dvh of scroll with a sticky stage: the polaroids come in during that scroll. */}
       <section className="relative h-[190dvh]">
         <div className="sticky top-0 h-dvh overflow-hidden">
-        <DesignDoodles />
+          <ColorLoops />
+          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: PAPER }} />
+          <DesignDoodles />
           <div className="absolute inset-x-0 top-[10dvh] z-0 sm:top-[7dvh]">
             <h1
               data-speed="0.1"
