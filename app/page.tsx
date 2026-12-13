@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Github, Sparkles, ArrowUpRight } from "lucide-react";
+import { Mail, Github, Sparkles, ArrowUpRight, RotateCw } from "lucide-react";
+import { PortraitModel } from "./components/PortraitModel";
 
 export default function Home() {
   const experiences = [
@@ -235,12 +236,11 @@ export default function Home() {
               <div className="absolute inset-0 bg-accent-blue rounded-full shadow-2xl ">
                 <div className="absolute  bg-gradient-to-br from-orange-600 to-blue-600 opacity-0" />
 
-                {/* Image centered perfectly inside the box */}
-                <img
-                  src="/images/1.png"
-                  alt="Ikhwan"
-                  className="w-full h-full object-cover object-top"
-                />
+              </div>
+
+              {/* 3D portrait: drag (or swipe on mobile) to spin it 360 */}
+              <div className="absolute inset-0 z-10">
+                <PortraitModel />
               </div>
 
               {/* Badges positioned neatly */}
@@ -249,6 +249,11 @@ export default function Home() {
                 <div className="w-12 h-12 rounded-full border-2 border-text-dark bg-white flex items-center justify-center shadow-xl">
                   <Sparkles size={18} fill="currentColor" className="text-accent-blue" />
                 </div>
+              </div>
+
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 rounded-full border-2 border-text-dark bg-white px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] shadow-xl select-none pointer-events-none">
+                <RotateCw size={12} strokeWidth={3} className="text-accent-blue" />
+                Drag 360°
               </div>
             </div>
 
