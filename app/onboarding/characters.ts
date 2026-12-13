@@ -24,10 +24,10 @@ export type StudioHero = {
   name: string;
   // Transparent PNG/WebP, cropped at the waist.
   cutout: string;
-  // Up to 4: first two pop up on the left, the rest on the right.
+  // Shown below the fold; they drift in with parallax as the visitor scrolls.
   polaroids: Polaroid[];
-  // Floating stickers around the cutout.
-  tools: string[];
+  // Floating logo stickers around the cutout (SVGs in public/logos).
+  tools: { name: string; logo: string }[];
 };
 
 // To add a character: drop the .glb (and a card picture) into public/ and add an entry.
@@ -49,7 +49,12 @@ export const CHARACTERS: Character[] = [
         { caption: "Projek 3", image: "" },
         { caption: "Projek 4", image: "" },
       ],
-      tools: ["Illustrator", "Photoshop", "Canva", "CorelDRAW"],
+      tools: [
+        { name: "Adobe Illustrator", logo: "/logos/illustrator.svg" },
+        { name: "Adobe Photoshop", logo: "/logos/photoshop.svg" },
+        { name: "Canva", logo: "/logos/canva.svg" },
+        { name: "CorelDRAW", logo: "/logos/coreldraw.svg" },
+      ],
     },
   },
   {

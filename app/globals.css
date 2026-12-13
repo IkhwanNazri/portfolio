@@ -123,18 +123,19 @@ body {
 }
 /* Re-scan trigger */
 
-/* Onboarding studio hero: entrance order is name -> cutout -> polaroids -> stickers. */
-@keyframes studio-rise { from { transform: translate(-50%, 18%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
-@keyframes studio-drop { from { transform: translateY(-30%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes studio-pop { from { transform: translateY(120%) rotate(0deg); } to { transform: translateY(var(--lift)) rotate(var(--r)); } }
-@keyframes studio-in { from { transform: scale(0) rotate(var(--r)); } to { transform: scale(1) rotate(var(--r)); } }
-@keyframes studio-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+/* Onboarding studio hero: name drops, cutout rises, logos pop in then bob. Polaroids are scroll-driven (useParallax). */
+@keyframes studio-rise { from { translate: 0 18%; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes studio-drop { from { translate: 0 -30%; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes studio-in { from { scale: 0; } to { scale: 1; } }
+@keyframes studio-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes studio-nudge { 0%, 100% { translate: -50% 0; } 50% { translate: -50% 5px; } }
 
 .studio-name { animation: studio-drop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .studio-cutout { animation: studio-rise 0.7s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.studio-polaroid { transform: translateY(var(--lift)) rotate(var(--r)); animation: studio-pop 0.6s var(--d) cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.studio-tool { transform: rotate(var(--r)); animation: studio-in 0.45s var(--d) cubic-bezier(0.34, 1.56, 0.64, 1) both, studio-float var(--f) calc(var(--d) + 0.45s) ease-in-out infinite; }
+.studio-logo { rotate: var(--r); animation: studio-in 0.45s var(--d) cubic-bezier(0.34, 1.56, 0.64, 1) both, studio-float var(--f) calc(var(--d) + 0.45s) ease-in-out infinite; }
+.studio-hint { translate: -50% 0; transform: none; animation: studio-nudge 1.6s 1.4s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .studio-hero * { animation: none !important; }
+  .studio-hero [data-settle] { opacity: 1 !important; }
 }
