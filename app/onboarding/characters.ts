@@ -16,10 +16,9 @@ export const CHARACTERS: Character[] = [
     poster: "/models/ikhwan-guardian-poster.webp",
   },
   {
-    id: "guardian-b",
-    name: "Guardian B",
-    label: "Placeholder, model kedua",
-    src: "/models/ikhwan-guardian.glb",
-    poster: "/models/ikhwan-guardian-poster.webp",
+    id: "executive",
+    name: "Executive",
+    label: "Presence",
+    src: "/models/executive-presence.glb",
   },
 ];

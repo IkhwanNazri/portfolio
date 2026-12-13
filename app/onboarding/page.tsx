@@ -21,11 +21,11 @@ export default function OnboardingPage() {
         </header>
         <div className="relative flex-1">
           <CharacterViewer key={chosen.id} character={chosen} interactive />
-          <div className="pointer-events-none absolute bottom-6 left-5 right-5 flex items-end justify-between gap-4">
+          <div className="pointer-events-none absolute bottom-6 left-5 right-5 flex flex-col-reverse gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
             <h1 className="font-[family-name:var(--font-archivo-black)] text-4xl uppercase leading-none sm:text-7xl">
               {chosen.name}
             </h1>
-            <p className="shrink-0 pb-1 text-right text-xs font-bold whitespace-nowrap uppercase tracking-widest text-accent-blue">
+            <p className="shrink-0 sm:pb-1 sm:text-right text-xs font-bold whitespace-nowrap uppercase tracking-widest text-accent-blue">
               Seret untuk pusing
             </p>
           </div>
