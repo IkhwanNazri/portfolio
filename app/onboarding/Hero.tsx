@@ -37,7 +37,6 @@ export const Hero = ({ character, onBack }: HeroProps) => {
           poster={character.hero.poster}
           autoPlay
           muted
-          loop
           playsInline
           preload="auto"
           aria-label={`Video ${character.hero.title}`}
