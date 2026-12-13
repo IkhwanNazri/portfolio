@@ -23,10 +23,10 @@ export const Hero = ({ character, onBack }: HeroProps) => {
         </button>
       </header>
 
-      <section className="flex min-h-0 flex-1 flex-col md:flex-row md:items-center">
-        <div className="z-10 min-w-0 px-5 pt-6 sm:px-10 md:flex-1 md:pt-0">
+      <section className="flex min-h-0 flex-1 flex-col justify-end md:flex-row md:items-end">
+        <div className="z-10 min-w-0 px-5 pb-6 sm:px-10 md:flex-1 md:self-center md:pb-0">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">{character.name} dipilih</p>
-          <h1 className="mt-3 font-[family-name:var(--font-archivo-black)] text-[10.5vw] md:text-[6.4vw] uppercase leading-[0.85]">
+          <h1 className="mt-3 font-[family-name:var(--font-archivo-black)] text-[10.5vw] md:text-[5.2vw] uppercase leading-[0.85]">
             {first}
             <br />
             <span className="text-accent-blue">{rest.join(" ")}</span>
@@ -40,7 +40,7 @@ export const Hero = ({ character, onBack }: HeroProps) => {
           playsInline
           preload="auto"
           aria-label={`Video ${character.hero.title}`}
-          className="mx-auto mt-auto h-[62dvh] w-auto max-w-full object-contain mix-blend-multiply md:mt-0 md:mr-10 md:h-[85dvh] md:self-end"
+          className="aspect-video w-full object-contain mix-blend-multiply md:w-[56vw] md:max-w-[calc((100dvh-6rem)*16/9)]"
         />
       </section>
     </main>
