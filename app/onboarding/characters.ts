@@ -4,9 +4,11 @@ export type Character = {
   label: string;
   src: string;
   poster?: string;
+  // Small card picture. Leave empty to show the placeholder.
+  thumb?: string;
 };
 
-// Add a second model here: drop the .glb into public/models and add an entry.
+// To add a character: drop the .glb (and a card picture) into public/ and add an entry.
 export const CHARACTERS: Character[] = [
   {
     id: "guardian",
@@ -14,11 +16,13 @@ export const CHARACTERS: Character[] = [
     label: "of the Golden Mask",
     src: "/models/ikhwan-guardian.glb",
     poster: "/models/ikhwan-guardian-poster.webp",
+    thumb: "",
   },
   {
     id: "executive",
     name: "Executive",
     label: "Presence",
     src: "/models/executive-presence.glb",
+    thumb: "",
   },
 ];
