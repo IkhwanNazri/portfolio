@@ -21,8 +21,8 @@ export const CHARACTERS: Character[] = [
   {
     id: "executive",
     name: "Executive",
-    label: "Presence",
-    src: "/models/executive-presence.glb",
+    label: "Portrait",
+    src: "/models/executive-portrait.glb",
     thumb: "",
   },
 ];
