@@ -122,3 +122,67 @@ body {
   text-transform: uppercase;
 }
 /* Re-scan trigger */
+
+/* Onboarding studio hero: name drops, cutout rises, logos pop in then bob. Polaroids are scroll-driven (useParallax). */
+.studio-polaroid { translate: 0 140%; opacity: 0; }
+@keyframes studio-rise { from { translate: 0 18%; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes studio-drop { from { translate: 0 -30%; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes studio-in { from { scale: 0; } to { scale: 1; } }
+@keyframes studio-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes studio-nudge { 0%, 100% { translate: -50% 0; } 50% { translate: -50% 5px; } }
+
+.studio-hero { --intro: 0.75s; }
+.studio-name { animation: studio-drop 0.6s var(--intro) cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.studio-cutout { animation: studio-rise 0.7s calc(var(--intro) + 0.15s) cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.studio-logo { rotate: var(--r); animation: studio-in 0.45s calc(var(--intro) + var(--d)) cubic-bezier(0.34, 1.56, 0.64, 1) both, studio-float var(--f) calc(var(--intro) + var(--d) + 0.45s) ease-in-out infinite; }
+.studio-hint { translate: -50% 0; transform: none; animation: studio-nudge 1.6s 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-hero * { animation: none !important; }
+  .studio-hero [data-reveal] { opacity: 1 !important; translate: 0 0 !important; }
+}
+
+/* Squircle corners where the browser supports corner-shape; plain rounding elsewhere. */
+.squircle { border-radius: 22px; }
+@supports (corner-shape: squircle) {
+  .squircle { border-radius: 36px; corner-shape: squircle; }
+}
+
+/* Liquid glass: blurred, saturated backdrop with a lit top edge. */
+.glass {
+  background: rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.25), 0 12px 32px rgba(22, 28, 45, 0.14);
+}
+.glass-dark {
+  background: rgba(22, 24, 29, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(255, 255, 255, 0.9); }
+  .glass-dark { background: rgba(22, 24, 29, 0.92); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: #fff; backdrop-filter: none; }
+  .glass-dark { background: #16181d; backdrop-filter: none; }
+}
+.press { transition: transform 120ms ease-out; }
+.press:active { transform: scale(0.97); }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(0.98); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.bubble-in { animation: bubble-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: bottom left; }
+@media (prefers-reduced-motion: reduce) { .bubble-in { animation: none; } }
+
+/* Designer intro: stairs lift away */
+@keyframes stairs-up { to { translate: 0 -100%; } }
+@keyframes stairs-mark { 0% { opacity: 0; scale: 0.9; } 30%, 60% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+.stairs-col { animation: stairs-up 0.55s cubic-bezier(0.7, 0, 0.3, 1) both; }
+.stairs-mark { animation: stairs-mark 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .stairs { display: none; }
+  .studio-hero { --intro: 0s; }
+}
