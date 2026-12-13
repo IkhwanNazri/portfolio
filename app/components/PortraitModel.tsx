@@ -77,7 +77,7 @@ export const PortraitModel = () => {
       loading="lazy"
       camera-controls
       auto-rotate
-      auto-rotate-delay={0}
+      auto-rotate-delay={2500}
       rotation-per-second="20deg"
       disable-zoom
       disable-pan
